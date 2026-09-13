@@ -1,0 +1,16 @@
+Trait: P_DENS
+Samples: 15697 | Markers: 42195
+Class distribution: Counter({np.int64(1): 9977, np.int64(0): 5720})
+
+lambda_reg: 1.0
+
+Mean ± std over 10 folds:
+accuracy     : 0.8815 ± 0.0090
+balanced_acc : 0.8684 ± 0.0095
+precision    : 0.8988 ± 0.0074
+recall       : 0.9168 ± 0.0102
+f1           : 0.9077 ± 0.0072
+auc          : 0.9404 ± 0.0050
+
+Avg compute time/fold: 8.80 s
+Avg infer time/sample: 5.48 ms

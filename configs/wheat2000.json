@@ -1,0 +1,19 @@
+{
+  "dataset": "Wheat2000",
+  "format": "rdata",
+  "task": "regression",
+  "d_model": 64,
+  "d_state": 64,
+  "n_layers": 1,
+  "decoder": "wide",
+  "no_residual": false,
+  "dropout": 0.1,
+  "epochs": 100,
+  "batch_size": 8,
+  "lr": 0.0005,
+  "weight_decay": 0.01,
+  "patience": 10,
+  "seed": 42,
+  "n_splits": 10,
+  "traits": ["GH", "GL", "GP", "GW", "PHT", "SDS", "TKW", "TW"]
+}

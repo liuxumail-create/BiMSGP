@@ -1,0 +1,16 @@
+Trait: FC
+Samples: 15731 | Markers: 42195
+Class distribution: Counter({np.int64(1): 10887, np.int64(0): 4844})
+
+lambda_reg: 1.0
+
+Mean ± std over 10 folds:
+accuracy     : 0.9749 ± 0.0046
+balanced_acc : 0.9696 ± 0.0062
+precision    : 0.9804 ± 0.0054
+recall       : 0.9834 ± 0.0049
+f1           : 0.9819 ± 0.0033
+auc          : 0.9898 ± 0.0031
+
+Avg compute time/fold: 8.20 s
+Avg infer time/sample: 5.20 ms

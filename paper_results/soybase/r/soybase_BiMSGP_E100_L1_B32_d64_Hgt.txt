@@ -1,0 +1,14 @@
+Trait: Hgt
+Samples: 14698
+Markers: 42195
+Phenotype mean ± std: 85.4923 ± 29.4839
+Model trainable parameters: 691,426,177
+Average training time (100 epochs): 462.26 minutes
+Average inference time per sample: 4.94 ms
+
+PCC per fold: [np.float32(0.82368314), np.float32(0.8047631), np.float32(0.81471086), np.float32(0.8283715), np.float32(0.84054327), np.float32(0.7969365), np.float32(0.8052599), np.float32(0.7972775), np.float32(0.8213388), np.float32(0.80798364)]
+RMSE per fold: [np.float32(16.962122), np.float32(17.241053), np.float32(18.565565), np.float32(16.572529), np.float32(16.357588), np.float32(17.494278), np.float32(18.29566), np.float32(17.73322), np.float32(17.52817), np.float32(17.128437)]
+MAE per fold: [11.986102104187012, 12.345868110656738, 12.927508354187012, 11.429744720458984, 11.30691146850586, 12.399312973022461, 12.6133394241333, 12.105114936828613, 12.242340087890625, 11.97530746459961]
+Average PCC: 0.8141 ± 0.0135
+Average RMSE: 17.3879 ± 0.6601
+Average MAE: 12.1332 ± 0.4706

@@ -1,0 +1,19 @@
+Trait: FC
+Samples: 15731 | Markers: 42195
+Class distribution: Counter({np.int64(1): 10887, np.int64(0): 4844})
+
+Model trainable parameters: 10,799,553
+
+================================================================================
+10-fold CV Final Results  |  Trait: FC  (DeepGS Binary)
+================================================================================
+accuracy     : 0.9718 ± 0.0032
+balanced_acc : 0.9663 ± 0.0055
+precision    : 0.9788 ± 0.0058
+recall       : 0.9805 ± 0.0048
+f1           : 0.9796 ± 0.0023
+auc          : 0.9889 ± 0.0038
+
+Model trainable parameters: 10,799,553
+Avg training time (per fold): 3.73 min
+Avg inference time/sample  : 0.65 ms

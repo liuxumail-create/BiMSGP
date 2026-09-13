@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+data/
+runs/
+checkpoint/
+checkpoints/
+*.pth
+*.pt
+.DS_Store
+.ipynb_checkpoints/
+events.out.tfevents.*

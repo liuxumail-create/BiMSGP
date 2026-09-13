@@ -1,0 +1,14 @@
+Trait: SDS
+Samples: 2000
+Markers: 33709
+Image size: 1×184×184
+Phenotype mean: 0.0000
+Model trainable parameters: 18,146,529
+Average training time (100 epochs): 2.79 min
+Average inference time per sample: 0.73 ms
+PCC per fold: [np.float32(0.35552302), np.float32(0.3972385), np.float32(0.41031992), np.float32(0.24619803), np.float32(0.3370757), np.float32(0.34171164), np.float32(0.40373302), np.float32(0.303047), np.float32(0.32062876), np.float32(0.45945245)]
+RMSE per fold: [np.float32(0.911768), np.float32(0.9333157), np.float32(0.92961895), np.float32(0.9402882), np.float32(1.1489898), np.float32(0.9712804), np.float32(1.2184651), np.float32(0.9867778), np.float32(0.96919096), np.float32(0.92767775)]
+MAE per fold: [0.7529736161231995, 0.7382073998451233, 0.7447669506072998, 0.8101291656494141, 0.8939451575279236, 0.7668933272361755, 0.9815921187400818, 0.810051679611206, 0.7909048199653625, 0.7429741024971008]
+Average PCC: 0.3575 ± 0.0586
+Average RMSE: 0.9937 ± 0.0987
+Average MAE: 0.8032 ± 0.0744

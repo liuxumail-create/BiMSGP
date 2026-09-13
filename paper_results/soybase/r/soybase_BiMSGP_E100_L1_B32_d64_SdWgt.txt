@@ -1,0 +1,14 @@
+Trait: SdWgt
+Samples: 14750
+Markers: 42195
+Phenotype mean ± std: 15.3933 ± 5.4453
+Model trainable parameters: 691,426,177
+Average training time (100 epochs): 463.45 minutes
+Average inference time per sample: 4.98 ms
+
+PCC per fold: [np.float32(0.9216481), np.float32(0.9202319), np.float32(0.9256281), np.float32(0.92810535), np.float32(0.9241743), np.float32(0.9068936), np.float32(0.9130898), np.float32(0.9202248), np.float32(0.93015647), np.float32(0.91071385)]
+RMSE per fold: [np.float32(2.1156151), np.float32(2.0976553), np.float32(2.0783157), np.float32(2.071132), np.float32(2.1888196), np.float32(2.3179526), np.float32(2.1666963), np.float32(2.1354764), np.float32(2.0406287), np.float32(2.2855475)]
+MAE per fold: [1.5693382024765015, 1.475470781326294, 1.5582449436187744, 1.5020463466644287, 1.6190105676651, 1.5625852346420288, 1.5185381174087524, 1.5278661251068115, 1.490290641784668, 1.6143242120742798]
+Average PCC: 0.9201 ± 0.0073
+Average RMSE: 2.1498 ± 0.0871
+Average MAE: 1.5438 ± 0.0469

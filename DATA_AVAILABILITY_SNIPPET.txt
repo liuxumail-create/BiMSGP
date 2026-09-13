@@ -1,0 +1,3 @@
+Paste into the manuscript Data Availability Statement after the GitHub/Zenodo URL is live:
+
+The datasets analyzed in this study are publicly available from the original publications cited in the Materials and Methods. Training scripts, default hyperparameters, random seeds (KFold n_splits=10, shuffle=True, random_state=42), fold-assignment export, and fold-wise metrics are available at <URL>. The patent application related to BiMSGP does not restrict academic release of this implementation.

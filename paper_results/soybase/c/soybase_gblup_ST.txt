@@ -1,0 +1,16 @@
+Trait: ST
+Samples: 15164 | Markers: 42195
+Class distribution: Counter({np.int64(2): 8032, np.int64(0): 5907, np.int64(1): 1225})
+Classes: ['N', 'S', 'D']
+
+lambda_reg: 1.0
+
+Mean ± std over 10 folds:
+accuracy           : 0.7090 ± 0.0122
+balanced_acc       : 0.6595 ± 0.0220
+macro_f1           : 0.6185 ± 0.0133
+macro_precision    : 0.6630 ± 0.0111
+macro_recall       : 0.6595 ± 0.0220
+
+Avg compute time/fold: 7.66 s
+Avg infer time/sample: 5.01 ms

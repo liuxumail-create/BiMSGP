@@ -1,0 +1,16 @@
+Trait: P_DENS
+Samples: 15697 | Markers: 42195
+Class distribution: Counter({1: 9977, 0: 5720})
+
+Model trainable parameters: 345,621,313
+
+Mean ± std over 10 folds:
+accuracy     : 0.6575 ± 0.0658
+balanced_acc : 0.5363 ± 0.1089
+precision    : 0.6652 ± 0.0888
+recall       : 0.9833 ± 0.0502
+f1           : 0.7874 ± 0.0306
+auc          : 0.8016 ± 0.0432
+
+Avg train time/fold: 6.80 min
+Avg infer time/sample: 0.69 ms

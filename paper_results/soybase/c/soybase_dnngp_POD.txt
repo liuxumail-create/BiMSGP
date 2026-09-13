@@ -1,0 +1,15 @@
+Trait: POD (3-class: Tn/Br/Bl)
+Samples: 15490 | Markers: 42195
+Class distribution: Counter({1: 9821, 0: 3863, 2: 1806})
+
+Model trainable parameters: 345,621,571
+
+Mean ± std over 10 folds:
+accuracy           : 0.6575 ± 0.0707
+balanced_acc       : 0.3822 ± 0.1465
+macro_f1           : 0.3176 ± 0.1768
+macro_precision    : 0.2783 ± 0.2010
+macro_recall       : 0.3822 ± 0.1465
+
+Avg train time/fold: 6.78 min
+Avg infer time/sample: 0.62 ms

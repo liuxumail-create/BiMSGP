@@ -1,0 +1,13 @@
+Trait: PHT
+Samples: 2000
+Markers: 33709
+Phenotype mean: 0.0000
+Model trainable parameters: 276,104,001
+Average training time (100 epochs): 5.24 min
+Average inference time per sample: 0.87 ms
+PCC per fold: [np.float32(0.28714326), np.float32(0.24817684), np.float32(0.2815413), np.float32(0.15851286), np.float32(0.20428324), np.float32(0.2865772), np.float32(0.20547651), np.float32(0.22312906), np.float32(0.16225636), np.float32(0.25400066)]
+RMSE per fold: [np.float32(1.0902343), np.float32(0.9012276), np.float32(1.0635272), np.float32(1.0070825), np.float32(0.9925898), np.float32(0.99525005), np.float32(1.0008943), np.float32(1.0221581), np.float32(0.873398), np.float32(1.0277975)]
+MAE per fold: [0.8008465766906738, 0.6521386504173279, 0.8092429637908936, 0.7179757952690125, 0.7296367883682251, 0.7344257831573486, 0.7286662459373474, 0.7707386016845703, 0.6380258798599243, 0.7418277263641357]
+Average PCC: 0.2311 ± 0.0459
+Average RMSE: 0.9974 ± 0.0627
+Average MAE: 0.7324

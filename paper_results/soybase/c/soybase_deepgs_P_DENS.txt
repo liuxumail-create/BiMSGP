@@ -1,0 +1,19 @@
+Trait: P_DENS
+Samples: 15697 | Markers: 42195
+Class distribution: Counter({np.int64(1): 9977, np.int64(0): 5720})
+
+Model trainable parameters: 10,799,553
+
+================================================================================
+10-fold CV Final Results  |  Trait: P_DENS  (DeepGS Binary)
+================================================================================
+accuracy     : 0.8732 ± 0.0088
+balanced_acc : 0.8623 ± 0.0128
+precision    : 0.8992 ± 0.0170
+recall       : 0.9023 ± 0.0180
+f1           : 0.9004 ± 0.0067
+auc          : 0.9330 ± 0.0057
+
+Model trainable parameters: 10,799,553
+Avg training time (per fold): 2.57 min
+Avg inference time/sample  : 0.58 ms

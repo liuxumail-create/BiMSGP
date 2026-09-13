@@ -1,0 +1,24 @@
+Trait: trait1 (No Residual Connection)
+Samples: 599
+Markers: 1279
+Phenotype mean ± std: -0.0000 ± 0.9992
+Model trainable parameters: 42,149,249
+
+=== Hyperparameters ===
+Learning Rate (--lr): 0.0005
+Weight Decay (--weight_decay): 0.01
+Epochs (--epochs): 100
+Batch Size (--batch_size): 16
+d_model (--d_model): 64
+num_layers (--num_layers): 2
+d_state (--d_state): 64
+
+Average training time (100 epochs): 1.61 minutes
+Average inference time per sample: 1.83 ms
+
+PCC per fold: [np.float32(0.69789565), np.float32(0.6393037), np.float32(0.6050219), np.float32(0.6443977), np.float32(0.75567204), np.float32(0.57262635), np.float32(0.61618274), np.float32(0.7279835), np.float32(0.59164447), np.float32(0.5276034)]
+RMSE per fold: [np.float32(0.7330893), np.float32(0.75594985), np.float32(0.74252105), np.float32(0.7332214), np.float32(0.76035243), np.float32(0.80031127), np.float32(0.8333636), np.float32(0.7167511), np.float32(0.82786864), np.float32(0.861246)]
+MAE per fold: [0.5725023150444031, 0.5690668821334839, 0.6228981614112854, 0.5917730331420898, 0.5117378234863281, 0.6122939586639404, 0.6462300419807434, 0.5680350065231323, 0.5815038084983826, 0.6875960826873779]
+Average PCC: 0.6378 ± 0.0676
+Average RMSE: 0.7765 ± 0.0477
+Average MAE: 0.5964 ± 0.0461

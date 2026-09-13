@@ -1,0 +1,14 @@
+Trait: oil
+Samples: 15878
+Markers: 42195
+Phenotype mean ± std: 17.2574 ± 2.6132
+Model trainable parameters: 21,598,545
+Average training time (100 epochs): 9.33 minutes
+Average inference time per sample: 0.47 ms
+
+PCC per fold: [np.float32(0.8673413), np.float32(0.87793344), np.float32(0.88338953), np.float32(0.8835591), np.float32(0.8790111), np.float32(0.8747022), np.float32(0.8926694), np.float32(0.8958296), np.float32(0.87571406), np.float32(0.87431216)]
+RMSE per fold: [np.float32(1.268182), np.float32(1.2670517), np.float32(1.2974467), np.float32(1.2310435), np.float32(1.2432054), np.float32(1.2537903), np.float32(1.2207078), np.float32(1.202712), np.float32(1.2404917), np.float32(1.321127)]
+MAE per fold: [0.958122193813324, 0.9305180907249451, 0.9815188050270081, 0.942365288734436, 0.9504279494285583, 0.9376331567764282, 0.9203124046325684, 0.891571581363678, 0.9150115251541138, 0.9816603660583496]
+Average PCC: 0.8804 ± 0.0082
+Average RMSE: 1.2546 ± 0.0337
+Average MAE: 0.9409 ± 0.0271

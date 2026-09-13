@@ -1,0 +1,9 @@
+Trait: trait4
+Samples: 599 | Markers: 1279
+Image size: 1×36×36
+Model parameters: 18,146,529
+Avg train time (100 epochs): 0.81 min
+Avg infer time: 1.44 ms
+Avg PCC:  0.5242 ± 0.0704
+Avg RMSE: 0.9315 ± 0.1146
+Avg MAE:  0.7289 ± 0.1036

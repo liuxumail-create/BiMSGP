@@ -1,0 +1,21 @@
+{
+  "dataset": "Wheat599",
+  "format": "csv",
+  "id_col": "ID",
+  "task": "regression",
+  "d_model": 64,
+  "d_state": 64,
+  "n_layers": 1,
+  "decoder": "wide",
+  "no_residual": false,
+  "dropout": 0.1,
+  "epochs": 100,
+  "batch_size": 8,
+  "lr": 0.0005,
+  "weight_decay": 0.01,
+  "patience": 10,
+  "seed": 42,
+  "n_splits": 10,
+  "traits": ["trait1", "trait2", "trait3", "trait4"],
+  "notes": "Main Table Wheat599. residual-on L=1. Paper protocol selects the best epoch on the test fold."
+}

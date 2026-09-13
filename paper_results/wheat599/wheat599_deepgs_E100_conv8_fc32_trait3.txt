@@ -1,0 +1,14 @@
+Trait: trait3
+Samples: 599
+Markers: 1279
+Phenotype mean ± std: 0.0000 ± 0.9992
+Model trainable parameters: 80,857
+Average training time (100 epochs): 0.36 minutes
+Average inference time per sample: 1.00 ms
+
+PCC per fold: [np.float32(0.41850325), np.float32(0.26120266), np.float32(0.3184814), np.float32(0.32551575), np.float32(0.4785315), np.float32(0.3983919), np.float32(0.45667902), np.float32(0.477634), np.float32(0.5922197), np.float32(0.5350704)]
+RMSE per fold: [np.float32(1.1339046), np.float32(0.9787163), np.float32(1.1813942), np.float32(0.8132554), np.float32(0.72335875), np.float32(0.9023439), np.float32(0.95931095), np.float32(0.9721067), np.float32(0.7796266), np.float32(0.86202866)]
+MAE per fold: [0.9236346483230591, 0.7391631007194519, 0.863176167011261, 0.6527594923973083, 0.5835462212562561, 0.7140675187110901, 0.7298176884651184, 0.7520419359207153, 0.6593876481056213, 0.6799622178077698]
+Average PCC: 0.4262 ± 0.0977
+Average RMSE: 0.9306 ± 0.1393
+Average MAE: 0.7298 ± 0.0954

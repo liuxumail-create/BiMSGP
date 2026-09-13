@@ -1,0 +1,13 @@
+Trait: TKW
+Samples: 2000
+Markers: 33709
+Phenotype mean: 0.0000
+Model trainable parameters: 8,627,649
+Average training time (100 epochs): 0.98 min
+Average inference time per sample: 0.64 ms
+PCC per fold: [np.float32(0.68888867), np.float32(0.6472037), np.float32(0.62571824), np.float32(0.6810237), np.float32(0.6687859), np.float32(0.6387001), np.float32(0.68958175), np.float32(0.7412394), np.float32(0.6946757), np.float32(0.6755078)]
+RMSE per fold: [np.float32(0.7522421), np.float32(0.76848876), np.float32(0.79386324), np.float32(0.7037345), np.float32(0.7136193), np.float32(0.81689864), np.float32(0.70854), np.float32(0.7013491), np.float32(0.7066877), np.float32(0.73434633)]
+MAE per fold: [0.5990938544273376, 0.6123348474502563, 0.6190897226333618, 0.5643541812896729, 0.5556799173355103, 0.6518742442131042, 0.5805889368057251, 0.5474275946617126, 0.5533512830734253, 0.5893535017967224]
+Average PCC: 0.6751 ± 0.0313
+Average RMSE: 0.7400 ± 0.0393
+Average MAE: 0.5873

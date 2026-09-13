@@ -1,0 +1,16 @@
+Trait: FC
+Samples: 15731 | Markers: 42195
+Class distribution: Counter({1: 10887, 0: 4844})
+
+Model trainable parameters: 345,621,313
+
+Mean ± std over 10 folds:
+accuracy     : 0.7198 ± 0.0832
+balanced_acc : 0.5471 ± 0.1413
+precision    : 0.7218 ± 0.0890
+recall       : 0.9967 ± 0.0099
+f1           : 0.8340 ± 0.0479
+auc          : 0.7334 ± 0.0895
+
+Avg train time/fold: 7.92 min
+Avg infer time/sample: 0.74 ms

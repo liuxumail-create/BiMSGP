@@ -1,0 +1,16 @@
+Trait: POD
+Samples: 15490 | Markers: 42195
+Class distribution: Counter({np.int64(1): 9821, np.int64(0): 3863, np.int64(2): 1806})
+Classes: ['Tn', 'Br', 'Bl']
+
+lambda_reg: 1.0
+
+Mean ± std over 10 folds:
+accuracy           : 0.8473 ± 0.0079
+balanced_acc       : 0.7749 ± 0.0111
+macro_f1           : 0.8169 ± 0.0103
+macro_precision    : 0.8811 ± 0.0110
+macro_recall       : 0.7749 ± 0.0111
+
+Avg compute time/fold: 8.18 s
+Avg infer time/sample: 5.31 ms

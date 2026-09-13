@@ -1,0 +1,15 @@
+Trait: ST
+Samples: 15164 | Markers: 42195
+Class distribution: Counter({2: 8032, 0: 5907, 1: 1225})
+
+Model trainable parameters: 10,799,683
+
+Mean ± std over 10 folds:
+accuracy           : 0.8203 ± 0.0093
+balanced_acc       : 0.6697 ± 0.0222
+macro_f1           : 0.6781 ± 0.0231
+macro_precision    : 0.6938 ± 0.0238
+macro_recall       : 0.6697 ± 0.0222
+
+Avg train time/fold: 2.84 min
+Avg infer time/sample: 0.44 ms

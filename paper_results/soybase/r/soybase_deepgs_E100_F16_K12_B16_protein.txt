@@ -1,0 +1,14 @@
+Trait: protein
+Samples: 15878
+Markers: 42195
+Phenotype mean ± std: 44.6738 ± 2.8263
+Model trainable parameters: 21,598,545
+Average training time (100 epochs): 9.33 minutes
+Average inference time per sample: 0.47 ms
+
+PCC per fold: [np.float32(0.72879475), np.float32(0.7070945), np.float32(0.7184444), np.float32(0.70808834), np.float32(0.69239783), np.float32(0.71525896), np.float32(0.7062135), np.float32(0.7135129), np.float32(0.69628036), np.float32(0.71447176)]
+RMSE per fold: [np.float32(1.9851475), np.float32(2.005338), np.float32(1.9797122), np.float32(1.9258437), np.float32(2.1367142), np.float32(1.9617674), np.float32(1.9987627), np.float32(2.0396242), np.float32(2.0049253), np.float32(2.0192764)]
+MAE per fold: [1.5448354482650757, 1.5176568031311035, 1.5241687297821045, 1.484358549118042, 1.5966529846191406, 1.5112155675888062, 1.507999300956726, 1.5326908826828003, 1.5493788719177246, 1.5417976379394531]
+Average PCC: 0.7101 ± 0.0100
+Average RMSE: 2.0057 ± 0.0529
+Average MAE: 1.5311 ± 0.0288

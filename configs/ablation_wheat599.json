@@ -1,0 +1,27 @@
+{
+  "dataset": "Wheat599",
+  "trait": "trait1",
+  "format": "csv",
+  "id_col": "ID",
+  "task": "regression",
+  "d_model": 64,
+  "d_state": 64,
+  "n_layers": 1,
+  "decoder": "wide",
+  "epochs": 100,
+  "batch_size": 16,
+  "lr": 0.0005,
+  "weight_decay": 0.01,
+  "seed": 42,
+  "variants": [
+    {"name": "residual_L1", "n_layers": 1, "no_residual": false},
+    {"name": "no_residual_L1", "n_layers": 1, "no_residual": true},
+    {"name": "residual_L2", "n_layers": 2, "no_residual": false},
+    {"name": "no_residual_L2", "n_layers": 2, "no_residual": true},
+    {"name": "d_model_32", "d_model": 32, "n_layers": 2},
+    {"name": "d_model_128", "d_model": 128, "n_layers": 2},
+    {"name": "forward", "direction": "forward", "n_layers": 2},
+    {"name": "backward", "direction": "backward", "n_layers": 2},
+    {"name": "sum", "direction": "sum", "n_layers": 2}
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "dataset": "SoyBase",
+  "format": "parquet",
+  "id_col": "acid",
+  "task": "regression",
+  "d_model": 64,
+  "d_state": 64,
+  "n_layers": 1,
+  "decoder": "compact",
+  "no_residual": false,
+  "dropout": 0.1,
+  "epochs": 100,
+  "batch_size": 32,
+  "lr": 0.0005,
+  "weight_decay": 0.01,
+  "patience": 10,
+  "seed": 42,
+  "n_splits": 10,
+  "traits": {
+    "Hgt": {"epochs": 100, "n_layers": 1, "batch_size": 32},
+    "protein": {"epochs": 100, "n_layers": 1, "batch_size": 32},
+    "R1": {"epochs": 100, "n_layers": 1, "batch_size": 32},
+    "SdWgt": {"epochs": 100, "n_layers": 1, "batch_size": 32},
+    "Yield": {"epochs": 100, "n_layers": 1, "batch_size": 32},
+    "oil": {"epochs": 20, "n_layers": 2, "batch_size": 32},
+    "R8": {"epochs": 20, "n_layers": 2, "batch_size": 32}
+  },
+  "notes": "oil and R8 used L=2 and 20 epochs in the published tables."
+}
