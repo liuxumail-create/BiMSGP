@@ -20,6 +20,7 @@ run_one () {
     --batch-size 32 \
     --decoder compact \
     --gpu "$GPU" \
+    --amp \
     --outdir "$ROOT/outputs/soybase_${trait}"
 }
 

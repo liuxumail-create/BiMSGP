@@ -97,39 +97,49 @@ def build_model(n_markers, args, n_outputs: int) -> BiMSGP:
 
 
 @torch.no_grad()
-def predict(model, loader, device, classification: bool, n_classes: int):
+def predict(model, loader, device, classification: bool, n_classes: int, amp: bool = False):
     model.eval()
     outs, ys = [], []
     for x, y in loader:
         x = x.to(device)
-        pred = model(x)
+        with torch.cuda.amp.autocast(enabled=bool(amp and device.type == "cuda")):
+            pred = model(x)
         if classification:
             if n_classes == 1:
                 prob = torch.sigmoid(pred)
-                outs.append(prob.cpu().numpy())
+                outs.append(prob.float().cpu().numpy())
             else:
-                outs.append(pred.softmax(dim=-1).cpu().numpy())
+                outs.append(pred.softmax(dim=-1).float().cpu().numpy())
         else:
-            outs.append(pred.cpu().numpy())
+            outs.append(pred.float().cpu().numpy())
         ys.append(y.numpy())
     return np.concatenate(outs, axis=0), np.concatenate(ys, axis=0)
 
 
-def run_epoch(model, loader, optimizer, criterion, device, classification: bool):
+def run_epoch(model, loader, optimizer, criterion, device, classification: bool, scaler=None):
     model.train()
     total = 0.0
     n = 0
+    use_amp = scaler is not None
     for x, y in tqdm(loader, leave=False):
         x = x.to(device)
         y = y.to(device)
         optimizer.zero_grad(set_to_none=True)
-        pred = model(x)
-        if classification and pred.dim() == 1:
-            y = y.float()
-        loss = criterion(pred, y)
-        loss.backward()
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-        optimizer.step()
+        with torch.cuda.amp.autocast(enabled=use_amp):
+            pred = model(x)
+            if classification and pred.dim() == 1:
+                y = y.float()
+            loss = criterion(pred, y)
+        if use_amp:
+            scaler.scale(loss).backward()
+            scaler.unscale_(optimizer)
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            scaler.step(optimizer)
+            scaler.update()
+        else:
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            optimizer.step()
         total += loss.item() * len(x)
         n += len(x)
     return total / max(n, 1)
@@ -170,6 +180,12 @@ def parse_args():
         "(nested protocol). Default 0 reproduces the paper (select on test).",
     )
     p.add_argument("--save-checkpoints", action="store_true")
+    p.add_argument(
+        "--amp",
+        action="store_true",
+        help="Mixed precision (FP16 autocast + GradScaler), matching the original "
+        "internal runs that produced the published tables. Default is FP32.",
+    )
     return p.parse_args()
 
 
@@ -190,6 +206,7 @@ CONFIG_KEYS = {
     "no_residual",
     "label_map",
     "patience",
+    "amp",
 }
 
 
@@ -220,6 +237,8 @@ def apply_config(args):
             args.label_map = json.dumps(v)
         elif dest == "no_residual":
             args.no_residual = bool(v)
+        elif dest == "amp":
+            args.amp = bool(v)
         elif hasattr(args, dest):
             setattr(args, dest, v)
     return args
@@ -332,14 +351,25 @@ def main():
         scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
             optimizer, patience=args.patience, factor=0.5, min_lr=1e-6
         )
+        amp_scaler = torch.cuda.amp.GradScaler(enabled=bool(args.amp and device.type == "cuda"))
 
         best_score = -np.inf
         best_state = None
         best_metrics = {}
         t0 = time.time()
         for epoch in range(args.epochs):
-            run_epoch(model, train_loader, optimizer, criterion, device, classification)
-            sel_pred, sel_true = predict(model, sel_loader, device, classification, n_outputs)
+            run_epoch(
+                model,
+                train_loader,
+                optimizer,
+                criterion,
+                device,
+                classification,
+                scaler=amp_scaler if args.amp else None,
+            )
+            sel_pred, sel_true = predict(
+                model, sel_loader, device, classification, n_outputs, amp=args.amp
+            )
             if classification:
                 if n_outputs == 1:
                     yhat = (sel_pred.reshape(-1) >= 0.5).astype(int)
@@ -377,9 +407,11 @@ def main():
             torch.save({"model": best_state, "fold": fold_idx}, ckpt_dir / f"fold{fold_idx}.pth")
 
         # Final test metrics (same as select set if val_frac==0)
-        te_pred, te_true = predict(model, test_loader, device, classification, n_outputs)
+        te_pred, te_true = predict(
+            model, test_loader, device, classification, n_outputs, amp=args.amp
+        )
         t_inf = time.time()
-        _ = predict(model, test_loader, device, classification, n_outputs)
+        _ = predict(model, test_loader, device, classification, n_outputs, amp=args.amp)
         infer_ms.append((time.time() - t_inf) / max(len(test_index), 1) * 1000)
 
         if classification:
@@ -405,6 +437,7 @@ def main():
         f.write(f"Markers: {X.shape[1]}\n")
         f.write(f"Model trainable parameters: {n_params:,}\n")
         f.write(f"Seed: {args.seed}\n")
+        f.write(f"AMP (mixed precision): {bool(args.amp)}\n")
         f.write(f"Protocol: {'nested val_frac='+str(args.val_frac) if args.val_frac>0 else 'paper (select on test fold)'}\n")
         f.write(f"d_model={args.d_model} d_state={args.d_state} n_layers={args.n_layers} residual={not args.no_residual} decoder={args.decoder}\n")
         f.write(f"Average training time (min): {np.mean(train_times):.2f}\n")

@@ -54,7 +54,7 @@ Wheat599 QC used in the paper: 1,447 DArT markers → drop MAF < 0.05 → **1,27
 
 ## Exact main-table settings
 
-Shared unless noted: AdamW `lr=5e-4`, `weight_decay=0.01`, `ReduceLROnPlateau` patience 10, `torch`/`numpy` seed **42**. Original internal runs used mixed precision (FP16); **this public trainer is FP32** (no `autocast` / `GradScaler`). Marker matrices are standardized per fold with `StandardScaler` fitted on the training partition.
+Shared unless noted: AdamW `lr=5e-4`, `weight_decay=0.01`, `ReduceLROnPlateau` patience 10, `torch`/`numpy` seed **42**. Published table numbers were obtained from internal mixed-precision (FP16 `autocast`) runs. The public trainer **defaults to FP32**; pass `--amp` (or `"amp": true` in JSON) to request that original mixed-precision setting. We have not re-tabulated the published means under the FP32 default. Marker matrices are standardized per fold with `StandardScaler` fitted on the training partition.
 
 | Table | `d_model` | `d_state` | `L` | residual | decoder | batch | epochs |
 |---|---|---|---|---|---|---|---|

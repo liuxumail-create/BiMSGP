@@ -11,5 +11,6 @@ for trait in GH GL GP GW PHT SDS TKW TW; do
     --geno "$RDATA" \
     --trait "$trait" \
     --gpu "$GPU" \
+    --amp \
     --outdir "$ROOT/outputs/wheat2000_${trait}"
 done

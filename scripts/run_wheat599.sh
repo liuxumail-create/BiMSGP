@@ -15,5 +15,6 @@ for trait in trait1 trait2 trait3 trait4; do
     --id-col ID \
     --trait "$trait" \
     --gpu "$GPU" \
+    --amp \
     --outdir "$ROOT/outputs/wheat599_${trait}"
 done

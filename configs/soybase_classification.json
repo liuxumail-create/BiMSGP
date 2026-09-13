@@ -13,6 +13,7 @@
   "batch_size": 1,
   "lr": 0.0005,
   "weight_decay": 0.01,
+  "amp": true,
   "seed": 42,
   "n_splits": 10,
   "cv": "StratifiedKFold",
